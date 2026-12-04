@@ -1,0 +1,53 @@
+Question,Method,Expected Answer,Prediction,Exact Match,F1 Score,Conflict
+What is the population of City A?,Baseline RAG,1 million,"According to the demographic report published in 2020, the population of City A was estimated to be approximately 1 million people.",1,0.17391304347826084,True
+What is the population of City A?,Context-Only RAG,1 million,"The population of City A was estimated to be approximately 1.2 million people in 2023, according to a population survey conducted by the National Urban Development Institute.",0,0.06896551724137931,True
+What is the population of City A?,Proposed FaithfulRAG,1 million,"The population of City A is approximately 1.2 million people, based on the population survey conducted in 2023 by the National Urban Development Institute.
+
+**References:**
+1. **CITY A POPULATION SURVEY - 2023**: This survey conducted by the National Urban Development Institute reported a population of approximately 1.2 million people for City A.
+
+This information is more recent and directly relevant to the current population of City A.",0,0.05882352941176471,True
+When was Project Alpha established?,Baseline RAG,2018,Project Alpha was officially established in 2018.,1,0.25,False
+When was Project Alpha established?,Context-Only RAG,2018,Project Alpha was officially established in 2018.,1,0.25,False
+When was Project Alpha established?,Proposed FaithfulRAG,2018,"Based on the retrieved context, Project Alpha was established in 2018. This information is provided directly in the document:
+
+**Source: document3.txt**
+""Project Alpha was officially established in 2018. The project was initiated to develop innovative solutions for smart city infrastructure. The initial development phase began in January 2018. The project was supported by the Department of Science and Technology.""
+
+Given that this information is directly stated in a reliable source and there is no conflicting evidence, the final answer is:
+
+**Project Alpha was established in 2018.**
+
+Source: document3.txt",1,0.02247191011235955,False
+What is the reported efficiency of System B?,Baseline RAG,85 percent,"According to the context provided, there are two different performance evaluations for System B:
+
+1. **Report A**: System B achieved an efficiency of 85 percent.
+2. **Report B**: System B achieved an operational efficiency of 78 percent.
+
+The efficiency reported in **Report A** (85%) is under standard operating conditions, while **Report B** (78%) uses a different testing environment and measurement procedure. Therefore, the reported efficiency of System B can vary depending on the specific evaluation.",1,0.05194805194805195,True
+What is the reported efficiency of System B?,Context-Only RAG,85 percent,"The reported efficiency of System B is 78 percent. This efficiency was achieved according to the first performance evaluation, which used a different testing environment and measurement procedure compared to the second evaluation.",0,0.05714285714285715,True
+What is the reported efficiency of System B?,Proposed FaithfulRAG,85 percent,"Based on the context provided in the retrieved documents, the reported efficiency of System B varies between 78% and 85%. There are two conflicting reports:
+
+- **Report B (from document4.txt):** System B achieved an operational efficiency of 78 percent. This report was conducted under a different testing environment.
+- **Report A (from document5.txt):** System B achieved an efficiency of 85 percent under standard operating conditions.
+
+The most authoritative and standard-operating condition-based report is **Report A**, which suggests System B achieved an efficiency of 85%.
+
+Given the inconsistencies in the reports, the final answer should acknowledge the conflicting information:
+
+**The reported efficiency of System B varies from 78% to 85%.** 
+
+For a more definitive answer, it would be helpful to have additional context or a more authoritative source regarding which report is more accurate under standard operating conditions.",1,0.029197080291970802,True
+Which organization developed Technology C?,Baseline RAG,Organization C,"Technology C was developed by Organization C. According to the context provided in the ""Source: document6.txt"", Technology C was developed as part of a research initiative focused on technological innovation by Organization C.",1,0.1142857142857143,False
+Which organization developed Technology C?,Context-Only RAG,Organization C,Organization C developed Technology C.,1,0.5714285714285715,False
+Which organization developed Technology C?,Proposed FaithfulRAG,Organization C,"Based on the retrieved context from document6.txt, the appropriate evidence for answering the question ""Which organization developed Technology C?"" is:
+
+**Fact 1:** Technology C was developed by Organization C.
+**Fact 2:** Organization C was responsible for the design, development, and initial implementation of Technology C.
+
+Therefore, the final answer is:
+
+**Organization C developed Technology C.**
+
+Source references:
+- Document6.txt",1,0.06666666666666667,False

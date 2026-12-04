@@ -1,0 +1,22 @@
+[
+    {
+        "question": "What is the population of City A?",
+        "answer": "1 million",
+        "conflict": true
+    },
+    {
+        "question": "When was Project Alpha established?",
+        "answer": "2018",
+        "conflict": false
+    },
+    {
+        "question": "What is the reported efficiency of System B?",
+        "answer": "85 percent",
+        "conflict": true
+    },
+    {
+        "question": "Which organization developed Technology C?",
+        "answer": "Organization C",
+        "conflict": false
+    }
+]

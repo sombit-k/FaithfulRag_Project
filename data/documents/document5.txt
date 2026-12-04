@@ -1,0 +1,11 @@
+SYSTEM B PERFORMANCE EVALUATION - REPORT B
+
+A separate performance evaluation reported that
+System B achieved an operational efficiency
+of 78 percent.
+
+The evaluation used a different testing environment
+and measurement procedure.
+
+The report noted that environmental conditions
+could influence the measured efficiency.
