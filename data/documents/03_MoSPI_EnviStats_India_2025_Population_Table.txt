@@ -1,0 +1,20 @@
+DOCUMENT ID: IN-MOSPI-ENVISTATS-2025-POP
+TITLE: EnviStats India 2025 — Statement 5.01: Houses, Households and Population
+PUBLISHER: Ministry of Statistics and Programme Implementation, Government of India
+PUBLICATION: EnviStats India 2025
+REFERENCE PERIOD IN TABLE: Census year 2011
+SOURCE: https://mospi.gov.in/sites/default/files/reports_and_publication/statistical_publication/EnviStats/ES1_2025_Comp5.pdf
+
+EXTRACTED FACTS
+The 2025 table lists the 2011 total population as 1,210,854,977.
+Urban population: 377,106,125.
+Rural population: 833,748,852.
+The table attributes its source to the Office of the Registrar General of India.
+
+RESEARCH USE
+This differs from the 1,210,569,573 final total in the 2013 PCA release.
+The available extract does not explain the difference. Do not silently reconcile
+the values or invent a reason. Inspect the original table, notes, definitions,
+coverage, and source lineage before drawing a conclusion.
+
+This is a curated text extract, not the complete original PDF.

@@ -1,0 +1,18 @@
+DOCUMENT ID: WB-SP-POP-TOTL-METADATA
+TITLE: Population, total — Indicator metadata
+PUBLISHER: World Bank, World Development Indicators
+INDICATOR CODE: SP.POP.TOTL
+SOURCE: https://databank.worldbank.org/metadataglossary/world-development-indicators/series/SP.POP.TOTL
+
+EXTRACTED FACTS
+The World Bank defines total population using the de facto definition: all
+residents regardless of legal status or citizenship. Values are midyear
+estimates. Its metadata lists several source families, including the UN
+Population Division's World Population Prospects, national statistical offices,
+and UN statistical publications.
+
+RESEARCH USE
+Do not automatically count a World Bank value and a UN WPP value as independent
+corroboration. The metadata lists UN WPP among the World Bank indicator sources.
+
+This is a curated text extract, not the complete original page.

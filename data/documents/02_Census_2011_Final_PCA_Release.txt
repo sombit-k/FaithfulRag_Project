@@ -1,0 +1,20 @@
+DOCUMENT ID: IN-CENSUS-2011-FINAL-PCA
+TITLE: Census of India 2011 — Release of Data: Primary Census Abstract
+PUBLISHER: Office of the Registrar General & Census Commissioner, India;
+Ministry of Home Affairs
+PUBLICATION DATE: 26 April 2013
+REFERENCE PERIOD: Census 2011 (final population totals)
+SOURCE: https://censusindia.gov.in/nada/index.php/catalog/42604/download/46256/Census%20of%20India%202011-PCA%20Release.pdf
+
+EXTRACTED FACTS
+The release says provisional population totals were released on 31 March 2011
+and final totals were released on 26 April 2013.
+Final total population, India 2011: 1,210,569,573.
+Provisional population total: 1,210,193,422.
+Difference: +376,151 persons in the final total compared with provisional.
+
+RESEARCH USE
+This is a version-update example. The later final release should be preferred
+for the final Census 2011 total, while preserving the provisional history.
+
+This is a curated text extract, not the complete original PDF.

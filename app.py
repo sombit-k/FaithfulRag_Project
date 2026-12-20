@@ -23,9 +23,7 @@ from src.evaluate import (
 
 # 1. Load documents
 
-documents = load_documents(
-    "data/documents"
-)
+documents = load_documents("data")
 
 chunks = split_documents(documents)
 
@@ -60,9 +58,9 @@ for item in questions:
     expected = item["answer"]
 
     contexts = retriever.retrieve(
-        question,
-        top_k=5
-    )
+    question,
+    top_k=6
+)
 
     print("\nQUESTION:", question)
 

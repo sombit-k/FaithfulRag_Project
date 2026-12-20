@@ -1,0 +1,19 @@
+DOCUMENT ID: UN-WPP-2024-INDIA-SOURCES
+TITLE: World Population Prospects 2024 — Data Sources (India section)
+PUBLISHER: United Nations Department of Economic and Social Affairs, Population Division
+PUBLICATION DATE: August 2024
+SOURCE: https://www.un.org/development/desa/pd/sites/www.un.org.development.desa.pd/files/undesa_pd_2024_wpp-data_sources.pdf
+
+EXTRACTED FACTS
+The India entry says the population series is estimated to be consistent with
+population by age and sex from the 1961, 1971, 1981, 1991, 2001 and 2011 censuses,
+with adjustments including under/over-count, age-heaping, and under-enumeration
+of children under age 15. It also refers to NFHS survey data and subsequent
+fertility, mortality and international migration trends.
+
+RESEARCH USE
+This helps distinguish an international modeled demographic series from a
+direct census enumeration. Do not assume both products measure the same thing
+in the same way.
+
+This is a curated text extract, not the complete original PDF.
