@@ -1,190 +1,190 @@
 
+import time
+
 from src.llm import generate_response
+from src.temporal_reasoning import get_temporal_instructions
+from src.provenance import format_provenance
 
-from src.conflict_detector import (
-    extract_self_facts,
-    detect_conflicts
-)
+EXPERIMENTS = {
+    "E1": {
+        "name": "Conventional RAG",
+        "conflict": False,
+        "provenance": False,
+        "temporal": False
+    },
 
+    "E2": {
+        "name": "RAG + Conflict Detection",
+        "conflict": True,
+        "provenance": False,
+        "temporal": False
+    },
+
+    "E3": {
+        "name": "RAG + Conflict Detection + Provenance",
+        "conflict": True,
+        "provenance": True,
+        "temporal": False
+    },
+
+    "E4": {
+        "name": "RAG + Conflict Detection + Temporal",
+        "conflict": True,
+        "provenance": False,
+        "temporal": True
+    },
+
+    "E5": {
+        "name": "Complete Proposed Framework",
+        "conflict": True,
+        "provenance": True,
+        "temporal": True
+    }
+}
 
 def format_context(contexts):
 
-    formatted = []
+    output = []
 
     for c in contexts:
 
-        formatted.append(
-            f"""
-            Document ID: {c.get('document_id', 'Unknown')}
-            Source: {c.get('source', 'Unknown')}
-            Publisher: {c.get('publisher', 'Unknown')}
-            Publication Date: {c.get('publication_date', 'Unknown')}
-            Reference Period: {c.get('reference_period', 'Unknown')}
-            Status: {c.get('status', 'Unknown')}
+        output.append(f"""
+Document ID: {c.get('document_id', 'Unknown')}
+Publisher: {c.get('publisher', 'Unknown')}
+Publication date: {c.get('publication_date', 'Unknown')}
+Reference period: {c.get('reference_period', 'Unknown')}
+Status: {c.get('status', 'Unknown')}
+Source family: {c.get('source_family', 'Unknown')}
 
-            Content:
-            {c['text']}
-            """
+Content:
+{c.get('text', '')[:1200]}
+""")
+
+    return "\n\n".join(output)
+
+def experiment_rag(question, contexts, experiment_id):
+
+    config = EXPERIMENTS[experiment_id]
+
+    context = format_context(contexts)
+
+    conflict_instructions = ""
+
+    provenance_information = ""
+
+    temporal_information = ""
+
+    # E2, E3, E4 and E5
+
+    if config["conflict"]:
+
+        conflict_instructions = """
+        CONFLICT DETECTION:
+
+        Identify facts that agree or disagree across documents.
+
+        Distinguish genuine contradictions from differences
+        caused by publication status, measurement methods,
+        reference periods or definitions.
+
+        Output:
+
+        CONFLICT_STATUS: YES, NO, or UNCERTAIN
+
+        Explain the detected conflicts.
+        """
+
+    # E3 and E5
+
+    if config["provenance"]:
+
+        provenance_information = format_provenance(
+            contexts
         )
 
-    return "\n\n".join(formatted)
+    # E4 and E5
 
+    if config["temporal"]:
 
-# --------------------------------
-# 1. BASELINE RAG
-# --------------------------------
-
-def baseline_rag(question, contexts):
-
-    context = format_context(contexts)
+        temporal_information = get_temporal_instructions(
+            contexts
+        )
 
     prompt = f"""
-    Answer the question using the retrieved context.
+    You are a document-based Retrieval-Augmented Generation system.
 
-    Context:
-    {context}
-
-    Question:
-    {question}
-
-    Provide a concise answer.
-    """
-
-    return generate_response(prompt)
-
-
-# --------------------------------
-# 2. CONTEXT-ONLY RAG
-# --------------------------------
-
-def context_only_rag(question, contexts):
-
-    context = format_context(contexts)
-
-    prompt = f"""
-    Answer strictly using the retrieved documents.
-
-    Do not use your internal knowledge.
-
-    If the evidence is insufficient, acknowledge it.
-
-    Context:
-    {context}
-
-    Question:
-    {question}
-
-    Provide a concise answer with supporting sources.
-    """
-
-    return generate_response(prompt)
-
-
-# --------------------------------
-# 3. PROPOSED TEMPORAL AND
-#    PROVENANCE-AWARE RAG
-# --------------------------------
-
-def proposed_rag(question, contexts):
-
-    from src.temporal_reasoning import (
-        get_temporal_instructions
-    )
-
-    from src.provenance import (
-        format_provenance
-    )
-
-    # Extract model's initial knowledge
-
-    self_facts = extract_self_facts(question)
-
-    # Detect conflicts
-
-    conflict_analysis = detect_conflicts(
-        question,
-        self_facts,
-        contexts
-    )
-
-    # Format retrieved evidence
-
-    context = format_context(contexts)
-
-    # Temporal reasoning
-
-    temporal = get_temporal_instructions(
-        contexts
-    )
-
-    # Provenance analysis
-
-    provenance = format_provenance(
-        contexts
-    )
-
-    prompt = f"""
-    You are a Temporal and Provenance-Aware RAG system.
+    EXPERIMENT:
+    {experiment_id} - {config['name']}
 
     QUESTION:
     {question}
 
-    RETRIEVED EVIDENCE:
+    RETRIEVED DOCUMENTS:
     {context}
 
-    INITIAL MODEL KNOWLEDGE:
-    {self_facts}
-
-    CONFLICT ANALYSIS:
-    {conflict_analysis}
-
-    TEMPORAL INFORMATION:
-    {temporal}
+    {conflict_instructions}
 
     PROVENANCE INFORMATION:
-    {provenance}
+    {provenance_information}
 
-    ANSWERING RULES:
+    TEMPORAL INFORMATION:
+    {temporal_information}
 
-    1. Identify the reference period of each fact.
+    INSTRUCTIONS:
 
-    2. If a provisional release is superseded by
-       a final release for the same reference period,
-       use the final figure when the question asks
-       for the final result.
+    1. Answer using the retrieved documents.
 
-    3. Preserve provisional figures as historical evidence.
+    2. Preserve exact numerical values.
 
-    4. Do not automatically prefer the newest publication.
+    3. Distinguish provisional and final figures.
 
-    5. If two sources report different values for
-       the same period and no explanation is available,
-       report both and state that the discrepancy
-       remains unresolved.
+    4. Do not invent information.
 
-    6. Distinguish census enumeration from estimates
-       and projections.
+    5. Do not automatically prefer the newest publication.
 
-    7. Do not count dependent sources as independent
-       confirmations.
+    6. Identify unresolved disagreements when evidence
+       does not establish which figure is correct.
 
-    8. Never invent missing dates, figures or explanations.
+    7. When provenance is available, identify publishers,
+       source families and potential dependencies.
 
-    9. Cite document IDs and publishers.
+    8. When temporal information is available, distinguish
+       publication date from reference period.
 
-    10. Acknowledge insufficient evidence.
+    9. Cite the document IDs used.
 
-    OUTPUT FORMAT:
+    10. If evidence is insufficient, say so.
+
+    Use this output format:
+
+    CONFLICT_STATUS: YES / NO / UNCERTAIN
+    (For E1, write NOT ASSESSED.)
 
     FINAL ANSWER:
+    Give a concise answer.
 
     TEMPORAL ANALYSIS:
+    Explain relevant dates and reference periods.
 
     PROVENANCE ANALYSIS:
+    Explain source origins when available.
 
     SUPPORTING SOURCES:
+    List document IDs.
 
     UNCERTAINTY:
+    Mention unresolved issues.
     """
 
-    return generate_response(prompt)
+    start_time = time.time()
+
+    prediction = generate_response(prompt)
+
+    elapsed = time.time() - start_time
+
+    return {
+        "prediction": prediction,
+        "response_time": round(elapsed, 2),
+        "experiment": experiment_id,
+        "configuration": config["name"]
+    }

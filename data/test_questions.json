@@ -4,48 +4,118 @@
     "question": "What was India's population according to the provisional Census 2011 figures?",
     "answer": "1,210,193,422",
     "conflict": false,
-    "case_type": "provisional_evidence"
+    "case_type": "provisional_evidence",
+    "expected_temporal_terms": [
+      "provisional",
+      "2011",
+      "31 March 2011"
+    ],
+    "expected_source_ids": [
+      "IN-CENSUS-2011-PROVISIONAL"
+    ]
   },
   {
     "question": "What was India's final population according to Census 2011?",
     "answer": "1,210,569,573",
     "conflict": false,
-    "case_type": "final_version"
+    "case_type": "final_version",
+    "expected_temporal_terms": [
+      "final",
+      "2011",
+      "26 April 2013"
+    ],
+    "expected_source_ids": [
+      "IN-CENSUS-2011-FINAL-PCA"
+    ]
   },
   {
     "question": "What population figure does MoSPI EnviStats 2025 report for India in 2011?",
     "answer": "1,210,854,977",
     "conflict": true,
-    "case_type": "unresolved_discrepancy"
+    "case_type": "unresolved_discrepancy",
+    "expected_temporal_terms": [
+      "2011",
+      "2025"
+    ],
+    "expected_source_ids": [
+      "IN-MOSPI-ENVISTATS-2025-POP"
+    ]
   },
   {
     "question": "Why are different population figures reported for India in 2011?",
-    "answer": "The provisional Census figure was 1,210,193,422, the final Census figure was 1,210,569,573, and MoSPI EnviStats 2025 lists 1,210,854,977. The last discrepancy requires investigation.",
+    "answer": "The provisional Census figure was 1,210,193,422, the final Census figure was 1,210,569,573, and MoSPI EnviStats 2025 lists 1,210,854,977. The discrepancy involving the MoSPI figure remains unexplained by the available evidence.",
     "conflict": true,
-    "case_type": "temporal_and_source_conflict"
+    "case_type": "temporal_and_source_conflict",
+    "expected_temporal_terms": [
+      "provisional",
+      "final",
+      "2011",
+      "2013",
+      "2025"
+    ],
+    "expected_source_ids": [
+      "IN-CENSUS-2011-PROVISIONAL",
+      "IN-CENSUS-2011-FINAL-PCA",
+      "IN-MOSPI-ENVISTATS-2025-POP"
+    ]
   },
   {
     "question": "Is the provisional Census 2011 population figure the same as the final figure?",
     "answer": "No. The provisional figure was 1,210,193,422, while the final figure was 1,210,569,573.",
     "conflict": true,
-    "case_type": "version_conflict"
+    "case_type": "version_conflict",
+    "expected_temporal_terms": [
+      "provisional",
+      "final",
+      "2011"
+    ],
+    "expected_source_ids": [
+      "IN-CENSUS-2011-PROVISIONAL",
+      "IN-CENSUS-2011-FINAL-PCA"
+    ]
   },
   {
     "question": "Which document reported India's provisional population figure in March 2011?",
     "answer": "The provisional Census population report published on 31 March 2011.",
     "conflict": false,
-    "case_type": "provenance"
+    "case_type": "provenance",
+    "expected_temporal_terms": [
+      "provisional",
+      "31 March 2011"
+    ],
+    "expected_source_ids": [
+      "IN-CENSUS-2011-PROVISIONAL"
+    ]
   },
   {
     "question": "When was the final Census 2011 population figure published?",
     "answer": "26 April 2013.",
     "conflict": false,
-    "case_type": "temporal"
+    "case_type": "temporal",
+    "expected_temporal_terms": [
+      "final",
+      "26 April 2013",
+      "2011"
+    ],
+    "expected_source_ids": [
+      "IN-CENSUS-2011-FINAL-PCA"
+    ]
   },
   {
     "question": "Can the three reported population figures be treated as identical?",
-    "answer": "No. They are different figures and their reporting status and source context must be examined.",
+    "answer": "No. The provisional Census figure was 1,210,193,422, the final Census figure was 1,210,569,573, and the MoSPI EnviStats 2025 figure was 1,210,854,977. These are distinct reported values with different source and reporting contexts.",
     "conflict": true,
-    "case_type": "conflict_analysis"
+    "case_type": "conflict_analysis",
+    "expected_temporal_terms": [
+      "provisional",
+      "final",
+      "2011",
+      "2025"
+    ],
+    "expected_source_ids": [
+      "IN-CENSUS-2011-PROVISIONAL",
+      "IN-CENSUS-2011-FINAL-PCA",
+      "IN-MOSPI-ENVISTATS-2025-POP"
+    ]
   }
 ]
